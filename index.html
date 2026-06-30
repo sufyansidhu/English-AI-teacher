@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI English Teacher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Settings Modal (For API Key) -->
+        <div id="settings-modal" class="modal">
+            <div class="modal-content glass-effect">
+                <h2><i class="fas fa-cog"></i> Setup</h2>
+                <p>Please enter your Groq API Key to power the AI Teacher's brain.</p>
+                <input type="password" id="api-key-input" placeholder="gsk-...">
+                <button id="save-key-btn" class="primary-btn">Save & Start</button>
+                <p class="small-text">Your key is never stored on any server. It is kept locally in your browser.</p>
+            </div>
+        </div>
+
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <header>
+                <h1>English AI Tutor</h1>
+                <p>Your personal voice teacher</p>
+            </header>
+            
+            <div class="hero-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+
+            <div class="mode-selection">
+                <h3>Select Learning Mode</h3>
+                <div class="mode-cards">
+                    <div class="mode-card active" data-mode="Beginner English">
+                        <i class="fas fa-seedling"></i>
+                        <span>Beginner</span>
+                    </div>
+                    <div class="mode-card" data-mode="Daily Conversation">
+                        <i class="fas fa-comments"></i>
+                        <span>Conversation</span>
+                    </div>
+                    <div class="mode-card" data-mode="Grammar Practice">
+                        <i class="fas fa-spell-check"></i>
+                        <span>Grammar</span>
+                    </div>
+                </div>
+            </div>
+
+            <button id="start-btn" class="primary-btn glow-effect">Start Speaking <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <!-- Live Teacher Screen -->
+        <div id="live-screen" class="screen">
+            <header class="live-header">
+                <button id="back-btn" class="icon-btn"><i class="fas fa-arrow-left"></i></button>
+                <h2>Live Class</h2>
+                <button id="clear-btn" class="icon-btn"><i class="fas fa-trash-alt"></i></button>
+            </header>
+
+            <div class="teacher-avatar glass-effect">
+                <div class="avatar-circle">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="status-text" id="status-text">Tap mic to speak</div>
+                
+                <div class="wave-container" id="wave-anim">
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                </div>
+            </div>
+
+            <div class="chat-transcript" id="chat-transcript">
+                <!-- Chat messages will appear here -->
+                <div class="message ai-message glass-effect">
+                    <p>Hello! I am your AI English Teacher. Press the microphone and speak in Urdu or English.</p>
+                </div>
+            </div>
+
+            <div class="controls glass-effect">
+                <button id="mic-btn" class="mic-btn glow-effect">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
